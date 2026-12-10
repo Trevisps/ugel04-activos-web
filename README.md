@@ -1,28 +1,33 @@
-# Sistema de Gestión de Activos TI - UGEL 04
+# Sistema de Gestión y Distribución de Activos TI - UGEL 04
 
-Proyecto web para el registro, asignación y control de equipos tecnológicos (laptops, PCs, proyectores, redes) distribuidos en los colegios de la jurisdicción de UGEL 04 (Comas, Carabayllo, Puente Piedra, Ancón y Santa Rosa).
+Proyecto web para el registro, asignación y control patrimonial de equipos tecnológicos (laptops, PCs, tablets, proyectores, parlantes y puntos de acceso) distribuidos en las instituciones educativas de la jurisdicción de UGEL 04 (Comas, Carabayllo, Puente Piedra, Ancón y Santa Rosa).
 
-Desarrollado bajo el patrón MVC con Java Web y conexión a base de datos relacional.
+Desarrollado bajo una arquitectura en capas con Jakarta EE 10, integrando vistas JSP/Servlets, Jakarta Faces (JSF) y servicios web RESTful sobre MySQL.
 
 ## Entorno y Tecnologías
-* Lenguaje: Java 21
-* Plataforma: Jakarta EE 10 (Servlets, JSP, JSTL)
-* Servidor: GlassFish 7.0.x
-* Base de datos: MySQL 8.0
-* IDE: Apache NetBeans 29
-* Frontend: HTML5, CSS3, JavaScript nativo
+* **Lenguaje:** Java 21
+* **Plataforma:** Jakarta EE 10 (Servlets, JSP, JSTL 3.0, Jakarta Faces / Facelets, JAX-RS)
+* **Servidor:** GlassFish 7.0.25
+* **Base de datos:** MySQL 8.0
+* **IDE:** Apache NetBeans 29
+* **Frontend:** HTML5, CSS3, Bootstrap 5, JavaScript nativo
 
 ## Puesta en marcha local
 1. Abrir MySQL Workbench y ejecutar el script `database.sql` para crear la base de datos `ugel04_activos_db` y sus tablas.
-2. Comprobar los datos de acceso (usuario `root` y contraseña) en la clase `ConexionDB.java`.
-3. Abrir el proyecto en Apache NetBeans.
-4. Iniciar el servidor GlassFish 7 desde la pestaña Services.
-5. Hacer clic derecho en el proyecto > **Clean and Build**, y luego **Run**.
-6. La aplicación cargará en: `http://localhost:8080/ugel04-activos-web/activos`
+2. Verificar las credenciales de acceso (`usuario` y `clave`) en `ConexionDB.java`.
+3. Abrir el proyecto en Apache NetBeans 29 e iniciar el servidor GlassFish 7.
+4. Ejecutar **Clean and Build** y desplegar el archivo `.war`.
+5. Acceder a los módulos:
+   * **Módulo JSP / Servlets:** `http://localhost:8080/ugel04-activos-web/activos`
+   * **Módulo Jakarta Faces (JSF):** `http://localhost:8080/ugel04-activos-web/gestion-jsf.xhtml`
+   * **API REST (JSON):** `http://localhost:8080/ugel04-activos-web/api/activos`
 
 ## Estructura del Proyecto
-* `ugel04.modelo`: Clases entidad y objetos de transferencia (DTO).
-* `ugel04.dao`: Acceso a datos y consultas SQL (CRUD).
-* `ugel04.controlador`: Servlets encargados de recibir peticiones y redireccionar vistas.
-* `ugel04.config`: Manejo de conexión JDBC Singleton.
-* `Web Pages`: Vistas JSP (`header`, `footer`, tabla central) y recursos estáticos (`css`, `imagen`, `js`).
+* `ugel04.config`: Gestión de conexión JDBC mediante patrón Singleton (`ConexionDB`).
+* `ugel04.modelo`: Objetos de transferencia de datos (`ActivoDTO`, `InstitucionDTO`).
+* `ugel04.dao`: Interfaz e implementación de acceso a datos SQL (`IActivoDAO`, `ActivoDAO`).
+* `ugel04.servicio`: Lógica de negocio, validaciones patrimoniales y cálculo de indicadores (`ActivoServicio`).
+* `ugel04.controlador`: Servlet controlador para peticiones HTTP (`ActivoControlador`).
+* `ugel04.jsf`: Managed Bean `@ViewScoped` para las vistas Facelets (`ActivoBean`).
+* `ugel04.rest`: Configuración y endpoints RESTful en JSON (`RestConfig`, `ActivoRecursoREST`).
+* `Web Pages`: Vistas JSP (`header.jsp`, `inicio.jsp`, `footer.jsp`), vistas Facelets (`gestion-jsf.xhtml`, `activo-form.xhtml`) y recursos estáticos (`css`, `imagen`, `js`).[cite: 14, 15, 16, 17, 18, 19, 20, 21, 22, 32, 33, 34, 38, 39, 40, 56, 57, 63]
