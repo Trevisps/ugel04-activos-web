@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    // ---------- Formulario de registrar ----------
+    // fromulario register
     var formRegistrar = document.getElementById('formRegistrar');
     var regTipo = document.getElementById('regTipo');
     var regCategoria = document.getElementById('regCategoria');
@@ -8,19 +8,19 @@ document.addEventListener('DOMContentLoaded', function () {
     var regIe = document.getElementById('regIe');
     var regIeAyuda = document.getElementById('regIeAyuda');
 
-    // ---------- Formulario de editar ----------
+    //formulario edit
     var editTipo = document.getElementById('editTipo');
     var editCategoria = document.getElementById('editCategoria');
     var editEstado = document.getElementById('editEstado');
     var editIe = document.getElementById('editIe');
     var editIeAyuda = document.getElementById('editIeAyuda');
 
-    // ---------- Formulario de baja ----------
+    // formuladrio baja
     var formBaja = document.getElementById('formBaja');
     var bajaMotivo = document.getElementById('bajaMotivo');
 
 
-    // La categoría depende del tipo de equipo
+    // categoria dequipo
     function obtenerCategoria(tipo) {
         if (tipo == 'Laptop' || tipo == 'Tablet' || tipo == 'PC Escritorio') {
             return 'Cómputo';
@@ -34,12 +34,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return '';
     }
 
-    // RN-04: solo estos estados llevan colegio
+    // RN-04 solo estos estados llevan colegio
     function requiereColegio(estado) {
         return estado == 'En Tránsito' || estado == 'Asignado' || estado == 'En Retorno';
     }
 
-    // Habilita o bloquea el select de colegio según el estado elegido
+    // babilita o bloquea el select de colegio segun estado
     function revisarColegio(selectEstado, selectIe, textoAyuda) {
         var estado = selectEstado.value;
 
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // ---------- Eventos del registro ----------
+    // eventos registro
     regTipo.addEventListener('change', function () {
         regCategoria.value = obtenerCategoria(regTipo.value);
     });
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
         revisarColegio(regEstado, regIe, regIeAyuda);
     });
 
-    // ---------- Eventos de la edición ----------
+    // eventos edicion
     editTipo.addEventListener('change', function () {
         editCategoria.value = obtenerCategoria(editTipo.value);
     });
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
         revisarColegio(editEstado, editIe, editIeAyuda);
     });
 
-    // Al abrir el modal se cargan los datos del botón que se presionó
+    // presiona boton se muestran los datos
     document.getElementById('modalEditar').addEventListener('show.bs.modal', function (evento) {
         var boton = evento.relatedTarget;
         if (boton == null) {
@@ -101,13 +101,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         revisarColegio(editEstado, editIe, editIeAyuda);
 
-        // revisarColegio limpia el colegio cuando no hace falta, si sí hace falta lo volvemos a poner
+        // limpia el colegio cuando no hace falta
         if (requiereColegio(editEstado.value)) {
             editIe.value = boton.dataset.ie;
         }
     });
 
-    // ---------- Baja lógica ----------
+    // baja logica
     document.getElementById('modalBaja').addEventListener('show.bs.modal', function (evento) {
         var boton = evento.relatedTarget;
         if (boton == null) {
@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // ---------- Filtros: se aplican apenas se cambia el select ----------
+    // filtros
     var filtroEstado = document.getElementById('filtroEstado');
     var filtroDistrito = document.getElementById('filtroDistrito');
 
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
         filtroDistrito.form.submit();
     });
 
-    // Estado inicial de los selects de colegio
+    // estado iniciadl de selects colegio
     revisarColegio(regEstado, regIe, regIeAyuda);
     revisarColegio(editEstado, editIe, editIeAyuda);
 });

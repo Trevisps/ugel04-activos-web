@@ -13,7 +13,7 @@
     </head>
     <body>
 
-        <!--FRANJA ROJA INST-->
+        <!--franja roja-->
         <div class="barra-roja">
             <div class="contenedor barra-roja-interna">
                 <div class="logo-minedu">
@@ -26,13 +26,21 @@
             </div>
         </div>
 
-        <!--SUB BARRA BLANCA-->
+        <!--subbarra blanca-->
         <div class="subbarra">
             <div class="contenedor subbarra-interna">
                 <h1>Gestión y Distribución de Activos TI</h1>
-                <div class="usuario">
-                    <i class="bi bi-person-circle"></i>
-                    <span>J. Morales (Admin TI)</span>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="${ctx}/activos" class="btn btn-sm btn-danger">
+                        <i class="bi bi-filetype-jsp me-1"></i>JSP
+                    </a>
+                    <a href="${ctx}/gestion-jsf.xhtml" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-window-stack me-1"></i>JSF
+                    </a>
+                    <div class="usuario">
+                        <i class="bi bi-person-circle"></i>
+                        <span>J. Morales (Admin TI)</span>
+                    </div>
                 </div>
             </div>
         </div>

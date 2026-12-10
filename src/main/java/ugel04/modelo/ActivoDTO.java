@@ -1,8 +1,11 @@
 package ugel04.modelo;
 
+import java.io.Serializable;
 import java.sql.Timestamp;
 
-public class ActivoDTO {
+public class ActivoDTO implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int idActivo;
     private String codigoPatrimonial;

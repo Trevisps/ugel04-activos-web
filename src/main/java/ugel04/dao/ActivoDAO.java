@@ -33,6 +33,22 @@ public class ActivoDAO implements IActivoDAO {
     }
 
     @Override
+    public ActivoDTO buscarPorId(int idActivo) throws SQLException {
+        String sql = SELECT_ACTIVOS + " WHERE a.id_activo = ?";
+
+        try (Connection con = ConexionDB.getInstancia().getConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idActivo);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return armarActivo(rs);
+                }
+            }
+        }
+        return null;
+    }
+    
+    @Override
     public List<ActivoDTO> buscar(String texto, String estado, String distrito) throws SQLException {
         List<ActivoDTO> lista = new ArrayList<>();
         List<String> parametros = new ArrayList<>();

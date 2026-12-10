@@ -1,6 +1,10 @@
 package ugel04.modelo;
 
-public class InstitucionDTO {
+import java.io.Serializable;
+
+public class InstitucionDTO implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int idIe;
     private String codigoModular;

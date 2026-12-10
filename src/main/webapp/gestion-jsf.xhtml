@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Activos TI | UGEL 04</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link href="#{request.contextPath}/css/estilo.css" rel="stylesheet"/>
+</h:head>
+<h:body>
+
+    <!-- franja roja -->
+    <div class="barra-roja">
+        <div class="contenedor barra-roja-interna">
+            <div class="logo-minedu">
+                <img src="#{request.contextPath}/imagen/logo-minedu.png" alt="Logo MINEDU" height="50"/>
+            </div>
+            <div class="drelm">
+                <strong>DRELM | UGEL 04 - Comas</strong>
+                <small>Comas · Carabayllo · Puente Piedra · Ancón · Santa Rosa</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- subbarra blanca -->
+    <div class="subbarra">
+        <div class="contenedor subbarra-interna">
+            <h1>Gestión y Distribución de Activos TI</h1>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="#{request.contextPath}/activos" class="btn btn-sm btn-outline-danger">
+                    <i class="bi bi-filetype-jsp me-1"></i>JSP
+                </a>
+                <a href="#{request.contextPath}/gestion-jsf.xhtml" class="btn btn-sm btn-danger">
+                    <i class="bi bi-window-stack me-1"></i>JSF
+                </a>
+                <div class="usuario">
+                    <i class="bi bi-person-circle"></i>
+                    <span>J. Morales (Admin TI)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="contenedor principal">
+
+        <!-- mensajes -->
+        <h:panelGroup id="panelMensajes">
+            <h:messages globalOnly="true" styleClass="list-unstyled"
+                        infoClass="alert alert-success"
+                        errorClass="alert alert-danger"/>
+        </h:panelGroup>
+
+        <!-- tarjetas kpis -->
+        <section class="kpis">
+            <div class="kpi kpi-coral">
+                <div class="kpi-texto">
+                    <span class="kpi-titulo">Total Activos:</span>
+                    <span class="kpi-numero"><h:outputText value="#{activoBean.totalActivos}"/></span>
+                </div>
+                <div class="kpi-circulo"><i class="bi bi-database"></i></div>
+            </div>
+            <div class="kpi kpi-menta">
+                <div class="kpi-texto">
+                    <span class="kpi-titulo">Disponibles en Almacén:</span>
+                    <span class="kpi-numero"><h:outputText value="#{activoBean.enAlmacen}"/></span>
+                </div>
+                <div class="kpi-circulo"><i class="bi bi-box-seam"></i></div>
+            </div>
+            <div class="kpi kpi-cielo">
+                <div class="kpi-texto">
+                    <span class="kpi-titulo">Asignados a II.EE.:</span>
+                    <span class="kpi-numero"><h:outputText value="#{activoBean.asignados}"/></span>
+                </div>
+                <div class="kpi-circulo"><i class="bi bi-building"></i></div>
+            </div>
+            <div class="kpi kpi-ambar">
+                <div class="kpi-texto">
+                    <span class="kpi-titulo">En Mantenimiento / Baja:</span>
+                    <span class="kpi-numero"><h:outputText value="#{activoBean.mantenimientoBaja}"/></span>
+                </div>
+                <div class="kpi-circulo"><i class="bi bi-tools"></i></div>
+            </div>
+        </section>
+
+        <!-- barra filtro y boton registrar -->
+        <h:form id="formFiltros" styleClass="filtros">
+            <div class="buscador">
+                <i class="bi bi-search"></i>
+                <h:inputText value="#{activoBean.filtroTexto}"
+                             pt:placeholder="Buscar por serie, código SBN, marca o colegio..."
+                             xmlns:pt="jakarta.faces.passthrough"/>
+            </div>
+
+            <h:selectOneMenu value="#{activoBean.filtroEstado}" styleClass="form-select filtro-select">
+                <f:selectItem itemLabel="Estado: Todos" itemValue=""/>
+                <f:selectItems value="#{activoBean.listaEstados}"/>
+                <f:ajax listener="#{activoBean.filtrar}" render=":formTabla :panelMensajes"/>
+            </h:selectOneMenu>
+
+            <h:selectOneMenu value="#{activoBean.filtroDistrito}" styleClass="form-select filtro-select">
+                <f:selectItem itemLabel="Distrito / I.E.: Todos" itemValue=""/>
+                <f:selectItems value="#{activoBean.listaDistritos}"/>
+                <f:ajax listener="#{activoBean.filtrar}" render=":formTabla :panelMensajes"/>
+            </h:selectOneMenu>
+
+            <h:commandButton value="Filtrar" action="#{activoBean.filtrar}" styleClass="btn btn-outline-secondary" style="height:44px;">
+                <f:ajax execute="@form" render=":formTabla :panelMensajes"/>
+            </h:commandButton>
+
+            <h:commandButton value="Limpiar" action="#{activoBean.limpiarFiltros}" styleClass="btn btn-outline-secondary" style="height:44px;"/>
+
+            <h:commandButton value="+ Registrar Nuevo Activo" action="#{activoBean.irANuevo}" styleClass="btn-registrar"/>
+        </h:form>
+
+        <!-- panel de baja logica -->
+        <h:panelGroup id="panelBaja">
+            <h:panelGroup rendered="#{not empty activoBean.activoBaja}">
+                <div class="card border-danger mb-4 shadow-sm">
+                    <div class="card-header cabecera-baja d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-exclamation-octagon me-2"></i>Confirmar Baja Lógica · #{activoBean.activoBaja.codigoPatrimonial} (#{activoBean.activoBaja.numeroSerie})</span>
+                    </div>
+                    <div class="card-body">
+                        <h:form id="formBajaJsf">
+                            <div class="mb-3">
+                                <label class="form-label">Motivo o N.° de Resolución Directoral</label>
+                                <h:inputTextarea value="#{activoBean.motivoBaja}" rows="2" styleClass="form-control"
+                                                 pt:placeholder="Ej.: Obsolescencia - R.D. N.° 0150-2026-UGEL04"
+                                                 xmlns:pt="jakarta.faces.passthrough"/>
+                            </div>
+                            <div class="d-flex gap-2 justify-content-end">
+                                <h:commandButton value="Cancelar" action="#{activoBean.cancelarBaja}" styleClass="btn btn-outline-secondary"/>
+                                <h:commandButton value="Confirmar Baja" action="#{activoBean.confirmarBaja}" styleClass="btn btn-danger"/>
+                            </div>
+                        </h:form>
+                    </div>
+                </div>
+            </h:panelGroup>
+        </h:panelGroup>
+
+        <!-- tabla jsf dinamica -->
+        <h:form id="formTabla">
+            <section class="ficha">
+                <div class="ficha-titulo">
+                    <h2><i class="bi bi-clipboard-data"></i> Ficha de Inventario Central</h2>
+                    <span>#{activoBean.activos.size()} registro(s)</span>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <h:dataTable value="#{activoBean.activos}" var="a" styleClass="tabla">
+                        <h:column>
+                            <f:facet name="header">ID</f:facet>
+                            <span class="gris">#{a.idActivo}</span>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Código SBN</f:facet>
+                            <span class="mono codigo">#{a.codigoPatrimonial}</span>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Equipo</f:facet>
+                            <div class="equipo">
+                                <span class="ico-equipo #{activoBean.colorIconoEquipo(a.tipoEquipo)}">
+                                    <i class="bi #{activoBean.iconoEquipo(a.tipoEquipo)}"></i>
+                                </span>
+                                <span class="equipo-nombre">#{a.tipoEquipo}</span>
+                            </div>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Marca / Modelo</f:facet>
+                            <strong>#{a.marca}</strong><br/>
+                            <span class="gris">#{a.modelo}</span>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">N° de Serie</f:facet>
+                            <span class="mono">#{a.numeroSerie}</span>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Ubicación / I.E. Destino</f:facet>
+                            <h:outputText value="[Almacén Central UGEL 04]" styleClass="almacen-central"
+                                          rendered="#{empty a.idIeAsignada}"/>
+                            <h:outputText value="#{a.nombreIe} (#{a.distritoIe})"
+                                          rendered="#{not empty a.idIeAsignada}"/>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Estado</f:facet>
+                            <span class="estado #{activoBean.claseEstado(a.estado)}">
+                                <i class="bi #{activoBean.iconoEstado(a.estado)}"></i> #{a.estado}
+                            </span>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">Acciones</f:facet>
+                            <div class="acciones">
+                                <h:commandLink action="#{activoBean.irAEditar(a.idActivo)}"
+                                               styleClass="btn-editar" title="Editar / Asignar activo">
+                                    <i class="bi bi-pencil"></i>
+                                </h:commandLink>
+                                <h:commandButton value="Dar de Baja"
+                                                 action="#{activoBean.prepararBaja(a)}"
+                                                 disabled="#{a.estado eq 'De Baja'}"
+                                                 styleClass="btn-baja"/>
+                            </div>
+                        </h:column>
+                    </h:dataTable>
+
+                    <h:panelGroup rendered="#{empty activoBean.activos}">
+                        <div class="sin-datos">No se encontraron activos con los criterios seleccionados.</div>
+                    </h:panelGroup>
+                </div>
+            </section>
+        </h:form>
+    </main>
+
+    <footer class="pie">
+        UGEL 04 - Lima Norte · Área de Logística y Control Patrimonial · Módulo Jakarta Faces (JSF)
+    </footer>
+</h:body>
+</html>

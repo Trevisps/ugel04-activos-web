@@ -6,7 +6,7 @@
 
 <main class="contenedor principal">
 
-    <!--Mensajes-->
+    <!--mensajes-->
     <c:if test="${not empty mensajeOk}">
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             <i class="bi bi-check-circle-fill me-2"></i><c:out value="${mensajeOk}"/>
@@ -20,7 +20,7 @@
         </div>
     </c:if>
 
-    <!--Tarjetas KPI-->
+    <!--tarjetas kpi-->
     <section class="kpis">
         <div class="kpi kpi-coral">
             <div class="kpi-texto">
@@ -111,7 +111,7 @@
                 <tbody>
                     <c:forEach var="a" items="${activos}" varStatus="fila">
 
-                        <!-- icono y color según el tipo de equipo -->
+                        <!-- icono y color segun el tipo de equipo -->
                         <c:choose>
                             <c:when test="${a.tipoEquipo eq 'Laptop'}">
                                 <c:set var="icono" value="bi-laptop"/><c:set var="colorIcono" value="ico-laptop"/>
@@ -136,7 +136,7 @@
                             </c:otherwise>
                         </c:choose>
 
-                        <!-- clase e icono según el estado -->
+                        <!-- clase e icono segun el estado -->
                         <c:choose>
                             <c:when test="${a.estado eq 'Asignado'}">
                                 <c:set var="claseEstado" value="est-asignado"/><c:set var="iconoEstado" value="bi-check-circle-fill"/>
@@ -228,7 +228,7 @@
     </section>
 </main>
 
-<!--Modal para registrar activo-->
+<!--mod para registrar el activo-->
 <div class="modal fade" id="modalRegistrar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <form class="modal-content" method="post" action="${ctx}/activos" id="formRegistrar">
@@ -305,7 +305,7 @@
     </div>
 </div>
 
-<!--modal para editar y asignar activo-->
+<!--mod para editar y asignar activo-->
 <div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <form class="modal-content" method="post" action="${ctx}/activos" id="formEditar">
@@ -383,7 +383,7 @@
     </div>
 </div>
 
-<!--modal para dar de baja -->
+<!--mod para dar de baja -->
 <div class="modal fade" id="modalBaja" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <form class="modal-content" method="post" action="${ctx}/activos" id="formBaja">

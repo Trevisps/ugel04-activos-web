@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+        <action>
+            <actionName>run</actionName>
+            <packagings>
+                <packaging>war</packaging>
+                <packaging>ear</packaging>
+                <packaging>ejb</packaging>
+            </packagings>
+            <goals>
+                <goal>package</goal>
+                <goal>org.codehaus.mojo:exec-maven-plugin:3.1.0:exec</goal>
+            </goals>
+            <properties>
+                <exec.executable>cmd</exec.executable>
+                <exec.args>/c D:\UNIVERSIDAD\glassfish7\glassfish\bin\asadmin.bat deploy --force "${project.build.directory}/${project.build.finalName}.war" &amp;&amp; start http://localhost:8080/ugel04-activos-web/activos</exec.args>
+            </properties>
+        </action>
+    </actions>

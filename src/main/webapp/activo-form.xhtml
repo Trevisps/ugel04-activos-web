@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:pt="jakarta.faces.passthrough">
+<f:metadata>
+    <f:viewParam name="id" value="#{activoBean.idEdicion}"/>
+    <f:event type="preRenderView" listener="#{activoBean.inicializarFormulario}"/>
+</f:metadata>
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Formulario de Activo (JSF) | UGEL 04</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+    <link href="#{request.contextPath}/css/estilo.css" rel="stylesheet"/>
+</h:head>
+<h:body>
+
+    <div class="barra-roja">
+        <div class="contenedor barra-roja-interna">
+            <div class="logo-minedu">
+                <img src="#{request.contextPath}/imagen/logo-minedu.png" alt="Logo MINEDU" height="50"/>
+            </div>
+            <div class="drelm">
+                <strong>DRELM | UGEL 04 - Comas</strong>
+                <small>Comas · Carabayllo · Puente Piedra · Ancón · Santa Rosa</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="subbarra">
+        <div class="contenedor subbarra-interna">
+            <h1>#{activoBean.modoEdicion ? 'Editar / Asignar Activo TI' : 'Registrar Nuevo Activo TI'}</h1>
+            <div class="usuario">
+                <i class="bi bi-person-circle"></i>
+                <span>J. Morales (Admin TI)</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="contenedor principal" style="max-width: 920px;">
+
+        <h:messages globalOnly="true" styleClass="list-unstyled"
+                    infoClass="alert alert-success"
+                    errorClass="alert alert-danger"/>
+
+        <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+            <div class="card-header cabecera-roja py-3">
+                <h5 class="mb-0">
+                    <i class="bi #{activoBean.modoEdicion ? 'bi-pencil-square' : 'bi-plus-circle'} me-2"></i>
+                    #{activoBean.modoEdicion ? 'Actualización de Bien Patrimonial (JSF)' : 'Alta de Bien Patrimonial (JSF)'}
+                </h5>
+            </div>
+            <div class="card-body p-4">
+                <h:form id="formActivoJsf">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Código patrimonial (SBN)</label>
+                            <h:inputText value="#{activoBean.activoForm.codigoPatrimonial}"
+                                         styleClass="form-control mono" maxlength="14"
+                                         pt:placeholder="7408-0000-0000"/>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">N° de serie</label>
+                            <h:inputText value="#{activoBean.activoForm.numeroSerie}"
+                                         styleClass="form-control mono" maxlength="50"/>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Tipo de equipo</label>
+                            <h:selectOneMenu value="#{activoBean.activoForm.tipoEquipo}" styleClass="form-select">
+                                <f:selectItem itemLabel="-- Seleccione --" itemValue=""/>
+                                <f:selectItems value="#{activoBean.listaTipos}"/>
+                                <f:ajax event="change" listener="#{activoBean.onCambioTipo}" render="categoriaAuto"/>
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Categoría (automática)</label>
+                            <h:inputText id="categoriaAuto" value="#{activoBean.activoForm.categoria}"
+                                         styleClass="form-control" readonly="true"/>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Marca</label>
+                            <h:inputText value="#{activoBean.activoForm.marca}" styleClass="form-control" maxlength="50"/>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Modelo</label>
+                            <h:inputText value="#{activoBean.activoForm.modelo}" styleClass="form-control" maxlength="80"/>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Kit / Accesorios</label>
+                            <h:inputText value="#{activoBean.activoForm.accesorios}" styleClass="form-control" maxlength="200"/>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Estado</label>
+                            <h:selectOneMenu value="#{activoBean.activoForm.estado}" styleClass="form-select">
+                                <f:selectItems value="#{activoBean.listaEstados}"/>
+                                <f:ajax event="change" listener="#{activoBean.onCambioEstado}" render="grupoIe"/>
+                            </h:selectOneMenu>
+                        </div>
+
+                        <h:panelGroup id="grupoIe" layout="block" styleClass="col-md-6">
+                            <label class="form-label">Institución Educativa</label>
+                            <h:selectOneMenu value="#{activoBean.activoForm.idIeAsignada}"
+                                             styleClass="form-select"
+                                             disabled="#{not activoBean.requiereColegioActual}">
+                                <f:selectItem itemLabel="[Almacén Central UGEL 04]" itemValue="#{null}"/>
+                                <f:selectItems value="#{activoBean.instituciones}" var="ie"
+                                               itemValue="#{ie.idIe}"
+                                               itemLabel="#{ie.nombreIe} (#{ie.distrito})"/>
+                            </h:selectOneMenu>
+                            <div class="form-text">#{activoBean.ayudaColegio}</div>
+                        </h:panelGroup>
+
+                        <div class="col-12">
+                            <label class="form-label">Observaciones</label>
+                            <h:inputTextarea value="#{activoBean.activoForm.observaciones}"
+                                             styleClass="form-control" rows="2" pt:maxlength="255"/>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                        <h:commandButton value="Cancelar y Volver"
+                                         action="gestion-jsf?faces-redirect=true"
+                                         immediate="true"
+                                         styleClass="btn btn-outline-secondary"/>
+                        <h:commandButton value="Guardar Activo"
+                                         action="#{activoBean.guardar}"
+                                         styleClass="btn btn-danger"/>
+                    </div>
+                </h:form>
+            </div>
+        </div>
+    </main>
+</h:body>
+</html>
